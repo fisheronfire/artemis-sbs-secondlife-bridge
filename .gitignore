@@ -1,0 +1,19 @@
+# Secrets, local environment & runtime state
+.env
+*.token
+sl_url.txt
+windows/bridge.config.ps1
+windows/dmx/DmxDevices.xml
+mediamtx.yml
+
+# Binaries & archives
+*.exe
+*.tar
+*.zip
+*.log
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc

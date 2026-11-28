@@ -1,0 +1,12 @@
+[Unit]
+Description=Artemis Art-Net DMX to Second Life Lighting Bridge
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+ExecStart=/usr/bin/python3 /opt/artemis-bridge/artnet_to_sl.py --listen 0.0.0.0 --port 6454 --http-port 8890 --url-file /opt/artemis-bridge/sl_url.txt --token-file /opt/artemis-bridge/bridge.token
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

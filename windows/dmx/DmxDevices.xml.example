@@ -1,0 +1,25 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<DMX_DEVICES>
+	<profile name="default">
+		<inputDevice id="ambient" channelCount="3" firstChannel="1">
+			<outputDevice type="Art-Net" param="1@YOUR_LXC_MEDIA_IP"></outputDevice>
+		</inputDevice>
+		<inputDevice id="alert" channelCount="3" firstChannel="11">
+			<outputDevice type="Art-Net" param="4@YOUR_LXC_MEDIA_IP"></outputDevice>
+		</inputDevice>
+		<inputDevice id="fx" channelCount="3" firstChannel="21">
+			<outputDevice type="Art-Net" param="7@YOUR_LXC_MEDIA_IP"></outputDevice>
+		</inputDevice>
+	</profile>
+	<profile name="default (1)">
+		<inputDevice id="first light box" channelCount="3" firstChannel="1">
+			<outputDevice type="Art-Net" param="1@YOUR_LXC_MEDIA_IP"></outputDevice>
+		</inputDevice>
+		<inputDevice id="L2" channelCount="3" firstChannel="11">
+			<outputDevice type="Art-Net" param="4@YOUR_LXC_MEDIA_IP"></outputDevice>
+		</inputDevice>
+		<inputDevice id="FX" channelCount="3" firstChannel="21">
+			<outputDevice type="Art-Net" param="7@YOUR_LXC_MEDIA_IP"></outputDevice>
+		</inputDevice>
+	</profile>
+</DMX_DEVICES>

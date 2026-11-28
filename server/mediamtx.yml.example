@@ -1,0 +1,30 @@
+# MediaMTX v1.x low-latency config for Second Life Main Screen MOAP
+
+rtsp: no
+srt: no
+
+rtmp: yes
+rtmpAddress: :1935
+
+webrtc: yes
+webrtcAddress: :8889
+webrtcAllowOrigins: ['*']
+# If behind NAT, configure ICE UDP mux & your public IP or DDNS host:
+# webrtcLocalUDPAddress: :8189
+# webrtcAdditionalHosts: [your-domain.duckdns.org]
+
+hls: yes
+hlsAddress: :8888
+hlsVariant: lowLatency
+hlsAlwaysRemux: yes
+hlsPartDuration: 200ms
+hlsSegmentDuration: 1s
+hlsSegmentCount: 7
+hlsAllowOrigins: ['*']
+
+paths:
+  mainscreen:
+    source: publisher
+    # Require WHIP / RTMP publish credentials in production:
+    # publishUser: obs
+    # publishPass: change_me_whip_pass

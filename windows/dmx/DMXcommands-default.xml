@@ -1,0 +1,304 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<DMX_CONTROL version="2.00" deviceProfile="default (1)">
+	<!-- Channels:
+	     0,1,2   = Ambient RGB  (Art-Net 1..3)
+	     10,11,12= Alert RGB    (Art-Net 4..6)
+	     20      = Damage tier  (Art-Net 7: 0, 20=sparks, 40=smoke, 60=fire, 255=destroyed)
+	     21      = Impact cue   (Art-Net 8: 0, 100=shield hit, 200=hull hit, 250=jump)
+	     22      = Shield state (Art-Net 9: 0=off, 64=on, 128=front low, 192=rear low, 255=internal)
+	-->
+
+	<!-- Baseline cruise: cool white ambient, deep standby blue alert -->
+	<event type="NORMAL_CONDITION_1" continuous="yes">
+		<timeblock mseconds="1000">
+			<setvalue index="0" value="95" change="0"/>
+			<setvalue index="1" value="110" change="0"/>
+			<setvalue index="2" value="135" change="0"/>
+			<setvalue index="10" value="0" change="0"/>
+			<setvalue index="11" value="20" change="0"/>
+			<setvalue index="12" value="65" change="0"/>
+			<setvalue index="20" value="0" change="0"/>
+			<setvalue index="21" value="0" change="0"/>
+			<setvalue index="22" value="0" change="0"/>
+		</timeblock>
+	</event>
+
+	<!-- Shields active: tactical blue wash + bright cyan-blue alert strips -->
+	<event type="PLAYER_SHIELDS_ON" continuous="yes">
+		<timeblock mseconds="1000">
+			<setvalue index="0" value="55" change="0"/>
+			<setvalue index="1" value="90" change="0"/>
+			<setvalue index="2" value="175" change="0"/>
+			<setvalue index="10" value="0" change="0"/>
+			<setvalue index="11" value="130" change="0"/>
+			<setvalue index="12" value="255" change="0"/>
+			<setvalue index="22" value="64" change="0"/>
+		</timeblock>
+	</event>
+
+	<!-- Reverse thrusters: caution amber on alert strips -->
+	<event type="HELM_IN_REVERSE" continuous="yes">
+		<timeblock mseconds="1000">
+			<setvalue index="10" value="180" change="0"/>
+			<setvalue index="11" value="95" change="0"/>
+			<setvalue index="12" value="0" change="0"/>
+		</timeblock>
+	</event>
+
+	<!-- Docking tractor & docked states -->
+	<event type="TRACTORED_FOR_DOCKED" continuous="yes">
+		<timeblock mseconds="1000">
+			<setvalue index="0" value="140" change="0"/>
+			<setvalue index="1" value="105" change="0"/>
+			<setvalue index="2" value="25" change="0"/>
+			<setvalue index="10" value="230" change="0"/>
+			<setvalue index="11" value="170" change="0"/>
+			<setvalue index="12" value="0" change="0"/>
+		</timeblock>
+	</event>
+
+	<event type="COMPLETELY_DOCKED" continuous="yes">
+		<timeblock mseconds="1000">
+			<setvalue index="0" value="145" change="0"/>
+			<setvalue index="1" value="155" change="0"/>
+			<setvalue index="2" value="135" change="0"/>
+			<setvalue index="10" value="0" change="0"/>
+			<setvalue index="11" value="210" change="0"/>
+			<setvalue index="12" value="60" change="0"/>
+		</timeblock>
+	</event>
+
+	<!-- Nebula: ambient turns magenta/violet while leaving alert free for shields/Red Alert -->
+	<event type="WITHIN_NEBULA" continuous="yes">
+		<timeblock mseconds="1000">
+			<setvalue index="0" value="115" change="0"/>
+			<setvalue index="1" value="20" change="0"/>
+			<setvalue index="2" value="165" change="0"/>
+		</timeblock>
+	</event>
+
+	<!-- Low energy brownout: dim warm ambient + orange warning alert -->
+	<event type="ENERGY_LOW" continuous="yes">
+		<timeblock mseconds="1000">
+			<setvalue index="0" value="35" change="0"/>
+			<setvalue index="1" value="16" change="0"/>
+			<setvalue index="2" value="4" change="0"/>
+			<setvalue index="10" value="200" change="0"/>
+			<setvalue index="11" value="55" change="0"/>
+			<setvalue index="12" value="0" change="0"/>
+		</timeblock>
+	</event>
+
+	<!-- Nuke armed indicator (overridden if Red Alert is active) -->
+	<event type="NUKE_READY_TO_FIRE" continuous="yes">
+		<timeblock mseconds="1000">
+			<setvalue index="10" value="210" change="0"/>
+			<setvalue index="11" value="110" change="0"/>
+			<setvalue index="12" value="0" change="0"/>
+		</timeblock>
+	</event>
+
+	<!-- Red Alert: dim crimson bridge ambient + breathing red alert strips -->
+	<event type="RED_ALERT" continuous="yes">
+		<timeblock mseconds="1500">
+			<setvalue index="0" value="45" change="0"/>
+			<setvalue index="1" value="6" change="0"/>
+			<setvalue index="2" value="6" change="0"/>
+			<setvalue index="10" value="255" change="-140"/>
+			<setvalue index="11" value="0" change="0"/>
+			<setvalue index="12" value="0" change="0"/>
+		</timeblock>
+		<timeblock mseconds="1500">
+			<setvalue index="0" value="45" change="0"/>
+			<setvalue index="1" value="6" change="0"/>
+			<setvalue index="2" value="6" change="0"/>
+			<setvalue index="10" value="45" change="140"/>
+			<setvalue index="11" value="0" change="0"/>
+			<setvalue index="12" value="0" change="0"/>
+		</timeblock>
+	</event>
+
+	<!-- Ordnance launch pulses -->
+	<event type="TORP_HOMING_FIRED">
+		<timeblock mseconds="350">
+			<setvalue index="10" value="255" change="0"/>
+			<setvalue index="11" value="70" change="0"/>
+			<setvalue index="12" value="20" change="0"/>
+		</timeblock>
+	</event>
+
+	<event type="TORP_NUKE_FIRED">
+		<timeblock mseconds="500">
+			<setvalue index="10" value="255" change="0"/>
+			<setvalue index="11" value="180" change="0"/>
+			<setvalue index="12" value="30" change="0"/>
+		</timeblock>
+	</event>
+
+	<event type="TORP_EMP_FIRED">
+		<timeblock mseconds="400">
+			<setvalue index="10" value="40" change="0"/>
+			<setvalue index="11" value="220" change="0"/>
+			<setvalue index="12" value="255" change="0"/>
+		</timeblock>
+	</event>
+
+	<!-- Jump drive charge & flash -->
+	<event type="JUMP_INITIATED">
+		<timeblock mseconds="1200">
+			<setvalue index="10" value="40" change="150"/>
+			<setvalue index="11" value="180" change="60"/>
+			<setvalue index="12" value="255" change="0"/>
+		</timeblock>
+	</event>
+
+	<event type="JUMP_EXECUTED">
+		<timeblock mseconds="500">
+			<setvalue index="0" value="200" change="0"/>
+			<setvalue index="1" value="240" change="0"/>
+			<setvalue index="2" value="255" change="0"/>
+			<setvalue index="10" value="220" change="0"/>
+			<setvalue index="11" value="255" change="0"/>
+			<setvalue index="12" value="255" change="0"/>
+			<setvalue index="21" value="250" change="0"/>
+		</timeblock>
+	</event>
+
+	<!-- Directional shield warnings & hits -->
+	<event type="FRONT_SHIELD_LOW">
+		<timeblock mseconds="600">
+			<setvalue index="22" value="128" change="0"/>
+		</timeblock>
+	</event>
+
+	<event type="PLAYER_TAKES_FRONT_SHIELD_DAMAGE">
+		<timeblock mseconds="400">
+			<setvalue index="21" value="100" change="0"/>
+			<setvalue index="22" value="128" change="0"/>
+		</timeblock>
+	</event>
+
+	<event type="REAR_SHIELD_LOW">
+		<timeblock mseconds="600">
+			<setvalue index="22" value="192" change="0"/>
+		</timeblock>
+	</event>
+
+	<event type="PLAYER_TAKES_REAR_SHIELD_DAMAGE">
+		<timeblock mseconds="400">
+			<setvalue index="21" value="100" change="0"/>
+			<setvalue index="22" value="192" change="0"/>
+		</timeblock>
+	</event>
+
+	<event type="PLAYER_TAKES_INTERNAL_DAMAGE">
+		<timeblock mseconds="500">
+			<setvalue index="21" value="200" change="0"/>
+			<setvalue index="22" value="255" change="0"/>
+		</timeblock>
+	</event>
+
+	<!-- Continuous hull damage tiers (20=sparks, 40=smoke, 60=fire) + ambient brownout flickers -->
+	<event type="SHIP_DAMAGE_20" continuous="yes">
+		<timeblock mseconds="150">
+			<setvalue index="0" value="10" change="0"/>
+			<setvalue index="1" value="10" change="0"/>
+			<setvalue index="2" value="15" change="0"/>
+			<setvalue index="20" value="20" change="0"/>
+		</timeblock>
+		<timeblock mseconds="4500">
+			<setvalue index="20" value="20" change="0"/>
+		</timeblock>
+	</event>
+
+	<event type="SHIP_DAMAGE_40" continuous="yes">
+		<timeblock mseconds="150">
+			<setvalue index="0" value="5" change="0"/>
+			<setvalue index="1" value="5" change="0"/>
+			<setvalue index="2" value="8" change="0"/>
+			<setvalue index="20" value="40" change="0"/>
+		</timeblock>
+		<timeblock mseconds="3200">
+			<setvalue index="20" value="40" change="0"/>
+		</timeblock>
+	</event>
+
+	<event type="SHIP_DAMAGE_60" continuous="yes">
+		<timeblock mseconds="180">
+			<setvalue index="0" value="0" change="0"/>
+			<setvalue index="1" value="0" change="0"/>
+			<setvalue index="2" value="0" change="0"/>
+			<setvalue index="20" value="60" change="0"/>
+		</timeblock>
+		<timeblock mseconds="2000">
+			<setvalue index="20" value="60" change="0"/>
+		</timeblock>
+	</event>
+
+	<!-- Direct impacts (400ms window guarantees capture + triggers LSL local strobe/sparks/sound) -->
+	<event type="SOMETHING_HITS_PLAYER">
+		<timeblock mseconds="400">
+			<setvalue index="10" value="255" change="0"/>
+			<setvalue index="11" value="220" change="0"/>
+			<setvalue index="12" value="180" change="0"/>
+			<setvalue index="21" value="200" change="0"/>
+		</timeblock>
+	</event>
+
+	<event type="TORPEDO_HITS_PLAYER">
+		<timeblock mseconds="450">
+			<setvalue index="10" value="255" change="0"/>
+			<setvalue index="11" value="140" change="0"/>
+			<setvalue index="12" value="60" change="0"/>
+			<setvalue index="21" value="200" change="0"/>
+		</timeblock>
+	</event>
+
+	<event type="MINE_HITS_PLAYER">
+		<timeblock mseconds="450">
+			<setvalue index="10" value="255" change="0"/>
+			<setvalue index="11" value="180" change="0"/>
+			<setvalue index="12" value="80" change="0"/>
+			<setvalue index="21" value="200" change="0"/>
+		</timeblock>
+	</event>
+
+	<!-- Ship destruction / Game Over: total ambient blackout + emergency red strips + full hazard smoke/fire -->
+	<event type="SELF_DESTRUCTED">
+		<timeblock mseconds="2000">
+			<setvalue index="0" value="0" change="0"/>
+			<setvalue index="1" value="0" change="0"/>
+			<setvalue index="2" value="0" change="0"/>
+			<setvalue index="10" value="90" change="0"/>
+			<setvalue index="11" value="0" change="0"/>
+			<setvalue index="12" value="0" change="0"/>
+			<setvalue index="20" value="255" change="0"/>
+			<setvalue index="21" value="200" change="0"/>
+		</timeblock>
+	</event>
+
+	<event type="PLAYER_DESTROYED">
+		<timeblock mseconds="2000">
+			<setvalue index="0" value="0" change="0"/>
+			<setvalue index="1" value="0" change="0"/>
+			<setvalue index="2" value="0" change="0"/>
+			<setvalue index="10" value="90" change="0"/>
+			<setvalue index="11" value="0" change="0"/>
+			<setvalue index="12" value="0" change="0"/>
+			<setvalue index="20" value="255" change="0"/>
+			<setvalue index="21" value="200" change="0"/>
+		</timeblock>
+	</event>
+
+	<event type="GAME_OVER" continuous="yes">
+		<timeblock mseconds="1000">
+			<setvalue index="0" value="0" change="0"/>
+			<setvalue index="1" value="0" change="0"/>
+			<setvalue index="2" value="0" change="0"/>
+			<setvalue index="10" value="75" change="0"/>
+			<setvalue index="11" value="0" change="0"/>
+			<setvalue index="12" value="0" change="0"/>
+			<setvalue index="20" value="255" change="0"/>
+		</timeblock>
+	</event>
+</DMX_CONTROL>

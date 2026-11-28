@@ -1,0 +1,82 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <style>
+    html, body, #screen { margin: 0; padding: 0; width: 100vw; height: 100vh; background: #000; overflow: hidden; }
+    #status {
+      position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
+      color: #6cf; font: 600 15px/1.4 sans-serif; pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <div id="screen"></div>
+  <div id="status">Connecting to Ship Console...</div>
+  <script type="module">
+    import RFB from './core/rfb.js';
+    const q = new URLSearchParams(location.search);
+    const token = q.get('token') || '';
+    const statusEl = document.getElementById('status');
+    const screenEl = document.getElementById('screen');
+    const wsProto = location.protocol === 'https:' ? 'wss' : 'ws';
+    const wsUrl = `${wsProto}://${location.host}/websockify`;
+
+    // Block Second Life camera-zoom modifiers (Alt/Ctrl/Meta) from sticking in X11
+    for (const ev of ['keydown', 'keyup']) {
+      window.addEventListener(ev, (e) => {
+        if (e.key === 'Alt' || e.key === 'Control' || e.key === 'Meta' || e.altKey) {
+          e.stopImmediatePropagation();
+          e.preventDefault();
+        }
+      }, true);
+    }
+
+    let rfb = null;
+    let retryTimer = null;
+    let isConnected = false;
+
+    function scheduleReconnect(ms = 2000) {
+      if (retryTimer) return;
+      isConnected = false;
+      statusEl.textContent = 'Station reconnecting...';
+      statusEl.style.display = 'flex';
+      retryTimer = setTimeout(() => {
+        retryTimer = null;
+        connect();
+      }, ms);
+    }
+
+    function connect() {
+      try {
+        if (rfb) {
+          try { rfb.disconnect(); } catch (_) {}
+          rfb = null;
+        }
+        screenEl.innerHTML = '';
+        rfb = new RFB(screenEl, wsUrl, { credentials: { password: token } });
+        rfb.scaleViewport = true;
+        rfb.clipViewport = false;
+        rfb.viewOnly = false;
+        rfb.addEventListener('connect', () => {
+          isConnected = true;
+          statusEl.style.display = 'none';
+          rfb.focus();
+        });
+        rfb.addEventListener('disconnect', () => scheduleReconnect(2000));
+        rfb.addEventListener('securityfailure', () => scheduleReconnect(3000));
+      } catch (_) {
+        scheduleReconnect(2000);
+      }
+    }
+
+    connect();
+    setInterval(() => {
+      if (!isConnected && !retryTimer && (!rfb || rfb._rfbConnectionState === 'disconnected')) {
+        scheduleReconnect(500);
+      }
+    }, 4000);
+  </script>
+</body>
+</html>
